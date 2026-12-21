@@ -296,7 +296,7 @@ html:not(.js-ready) .u-line::after { transform: scaleX(1); }
 /* ---------- WhatsApp floating button ---------- */
 .wa-float {
   position: fixed; left: 1.2rem; bottom: 1.2rem; z-index: 1000;
-  display: inline-flex; align-items: center; gap: .2rem;
+  display: inline-flex; align-items: center; gap: .1rem;
   padding: .45rem .5rem; padding-right: .5rem;
   background: var(--bg-card); color: var(--text-primary);
   border: 1px solid var(--border-color); border-radius: 999px;
