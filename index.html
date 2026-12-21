@@ -444,7 +444,7 @@
       </div>
       <div class="proc-ctl">
         <button class="btn btn-ghost btn-sm" id="procPrev" type="button"><svg class="ic flip"><use href="#i-arrow-right"/></svg>Previous</button>
-  
+        <button class="btn btn-ghost btn-sm" id="procReplay" type="button"><svg class="ic"><use href="#i-refresh"/></svg>Replay animation</button>
         <button class="btn btn-primary btn-sm" id="procNext" type="button">Next<svg class="ic"><use href="#i-arrow-right"/></svg></button>
       </div>
     </div>
@@ -762,8 +762,8 @@ rel="noopener noreferrer"><svg class="ic"><use href="#i-mail"/></svg>poojajayach
       </div>
     </div>
     <div class="pdf-wrap">
-      <iframe id="resumeFrame" title="Resume PDF preview" data-src="assets/resume/Pooja_Resume.pdf#view=FitH" loading="lazy"></iframe>
-      <p class="pdf-fallback">If the preview doesn't load in your browser, use <a href="assets/resume/Pooja_Resume.pdf" target="_blank" rel="noopener">Open in new tab</a> or <a href="assets/resume/Pooja_Resume.pdf" download>Download</a>.</p>
+      <div class="pdf-pages" id="resumePages" aria-label="Resume preview"><p class="pdf-loading">Loading resume…</p></div>
+      <p class="pdf-fallback">If the preview doesn't load, use <a href="assets/resume/Pooja_Resume.pdf" target="_blank" rel="noopener">Open in new tab</a> or <a href="assets/resume/Pooja_Resume.pdf" download>Download</a>.</p>
     </div>
   </div>
 </dialog>
@@ -778,7 +778,9 @@ rel="noopener noreferrer"><svg class="ic"><use href="#i-mail"/></svg>poojajayach
 <script src="js/workspace.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
+<script src="js/vendor/pdf.min.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="js/resume-viewer.js" defer></script>
 <script src="js/extras.js" defer></script>
 </body>
 </html>
