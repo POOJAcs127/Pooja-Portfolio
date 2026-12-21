@@ -1,0 +1,106 @@
+/* =========================================================
+   Animations: intro, reveals, illustrations
+   ========================================================= */
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes panelIn { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes revealUp { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+@keyframes fadeDown { from { opacity: 0; translate: 0 -14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes photoReveal { from { opacity: 1; clip-path: inset(0 0 100% 0); scale: .96; } to { opacity: 1; clip-path: inset(0 0 0 0); scale: 1; } }
+
+/* ---------- Scroll reveal (only active once main.js has run) ---------- */
+.js-ready [data-reveal] { opacity: 0; }
+.js-ready [data-reveal].in { animation: revealUp .8s var(--ease) both; animation-delay: calc(var(--i, 0) * 80ms); }
+.js-ready [data-hero] { opacity: 0; }
+.js-ready.ready [data-hero] { animation: revealUp .8s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
+.js-ready.ready [data-hero="photo"] { animation: photoReveal 1s var(--ease) both; animation-delay: .1s; }
+.js-ready:not(.ready) .site-header { opacity: 0; }
+.js-ready.ready .site-header { animation: fadeDown .7s var(--ease) both; }
+
+/* ---------- Profile introduction ---------- */
+.intro { position: fixed; inset: 0; z-index: 5000; display: none; align-items: center; justify-content: center; padding: 2rem; background: #18181B; animation: introFail 0s linear 8s forwards; }
+.js .intro { display: flex; }
+html.intro-seen .intro { display: none !important; }
+.intro.leaving { animation: introOut .7s ease forwards; pointer-events: none; }
+.intro-inner { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; width: min(1040px, 100%); }
+.intro-photo { display: flex; justify-content: center; clip-path: inset(0 0 100% 0); animation: photoReveal .9s var(--ease) .3s both; }
+.intro-photo .pj-photo { max-height: min(70vh, 560px); }
+.intro-info > * { animation: iUp .7s var(--ease) both; }
+.i-name { font: 800 clamp(2.8rem, 7vw, 5rem)/1.1 var(--font-head); animation-delay: .7s; margin: 0; }
+.i-role { font: 600 clamp(1.2rem, 3vw, 1.8rem)/1.3 var(--font-head); animation-delay: 1.0s; margin: .3rem 0 0; }
+.i-sub { color: var(--text-secondary); font-size: 1.05rem; animation-delay: 1.2s; margin: .5rem 0 0; }
+.i-line { display: block; width: 110px; height: 3px; margin: 1.1rem 0; border-radius: 3px; background: var(--text-gradient); transform-origin: left; animation: iLine .8s var(--ease) 1.5s both; }
+.i-meta { display: grid; gap: .45rem; animation-delay: 1.4s; }
+.i-meta li { color: var(--text-secondary); position: relative; padding-left: 1.1rem; }
+.i-meta li::before { content: ""; position: absolute; left: 0; top: .65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-primary); }
+.intro-skip { position: absolute; right: 1.5rem; bottom: 1.5rem; padding: .5rem .9rem; border-radius: 8px; background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); font-size: .82rem; transition: color .25s, border-color .25s; }
+.intro-skip:hover { color: var(--text-primary); border-color: var(--accent-primary); }
+@keyframes iUp { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+@keyframes iLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes introOut { to { opacity: 0; visibility: hidden; } }
+@keyframes introFail { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+/* ---------- Expertise illustrations ---------- */
+.viz *, .viz *::before { animation-play-state: paused; }
+.xcard.open .viz *, .xcard:has(.xc-toggle:focus-visible) .viz * { animation-play-state: running; }
+@media (hover: hover) { .xcard:hover .viz * { animation-play-state: running; } }
+
+.viz .vz { animation: vzShow 5s infinite both; animation-delay: calc(var(--k, 0) * .4s - 4s); }
+@keyframes vzShow { 0%, 12% { opacity: 0; translate: 0 5px; } 22%, 86% { opacity: 1; translate: 0 0; } 96%, 100% { opacity: 0; translate: 0 5px; } }
+.vz-press { animation: vzPress 5s infinite -4s; }
+@keyframes vzPress { 0%, 50% { scale: 1; } 56% { scale: .88; } 64%, 100% { scale: 1; } }
+.vy-dot { animation: vzTravel 5s linear infinite -4s; }
+@keyframes vzTravel { 0% { left: 14px; opacity: 0; } 8% { opacity: 1; } 90% { left: calc(100% - 22px); opacity: 1; } 100% { left: calc(100% - 22px); opacity: 0; } }
+.vu-box { animation: vuBox 5s ease-in-out infinite -4s; }
+@keyframes vuBox {
+  0%, 25% { left: 12px; top: 56px; width: 40%; height: 38px; }
+  33%, 58% { left: 12px; top: 30px; width: 50%; height: 18px; }
+  66%, 92% { left: 12px; top: 98px; width: 62px; height: 18px; }
+  100% { left: 12px; top: 56px; width: 40%; height: 38px; }
+}
+.vu-cursor { animation: vuCur 5s ease-in-out infinite -4s; }
+@keyframes vuCur { 0%, 25% { left: 44%; top: 84px; } 33%, 58% { left: 48%; top: 40px; } 66%, 92% { left: 18%; top: 108px; } 100% { left: 44%; top: 84px; } }
+.vu-guide { animation: vzBlink 2.5s infinite; }
+@keyframes vzBlink { 50% { opacity: .25; } }
+.vr-frame { animation: vrW 6s ease-in-out infinite -1s; }
+@keyframes vrW { 0%, 24% { width: 100%; } 34%, 58% { width: 62%; } 68%, 92% { width: 34%; } 100% { width: 100%; } }
+.vr-label { width: 64px; height: 14px; }
+.vr-label span { display: block; position: absolute; right: 0; bottom: 0; opacity: 0; }
+.vr-label .d { opacity: 1; animation: vrLd 6s infinite -1s; }
+.vr-label .t { animation: vrLt 6s infinite -1s; }
+.vr-label .m { animation: vrLm 6s infinite -1s; }
+@keyframes vrLd { 0%, 30% { opacity: 1; } 31%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes vrLt { 0%, 30% { opacity: 0; } 31%, 62% { opacity: 1; } 63%, 100% { opacity: 0; } }
+@keyframes vrLm { 0%, 62% { opacity: 0; } 63%, 95% { opacity: 1; } 100% { opacity: 0; } }
+.ve-cursor { animation: veCur 5s ease-in-out infinite -4s; }
+@keyframes veCur { 0%, 10% { left: 14%; top: 30px; } 25% { left: 48%; top: 32px; } 45% { left: 80%; top: 40px; } 65% { left: 62%; top: 78px; } 85%, 100% { left: 24%; top: 80px; } }
+.ve-grid i { animation: veTile 5s infinite -4s; }
+.ve-grid i:nth-child(2) { animation-delay: -3.2s; } .ve-grid i:nth-child(3) { animation-delay: -2.4s; } .ve-grid i:nth-child(4) { animation-delay: -1.6s; } .ve-grid i:nth-child(5) { animation-delay: -.8s; } .ve-grid i:nth-child(6) { animation-delay: 0s; }
+@keyframes veTile { 0%, 12% { background-color: #3F3F46; } 18%, 40% { background-color: rgba(244, 63, 94, .55); } 50%, 100% { background-color: #3F3F46; } }
+.v2-fill { animation: v2Fill 5s infinite -4s; }
+@keyframes v2Fill { 0%, 5% { transform: scaleX(0); } 70%, 90% { transform: scaleX(1); } 100% { transform: scaleX(1); } }
+.vz-tap { animation: vzTap 2.4s ease-out infinite; }
+@keyframes vzTap { 0% { scale: .7; opacity: 1; } 100% { scale: 1.6; opacity: 0; } }
+.vz-lines i { animation: vzRead 5s infinite -4s; }
+.vz-lines i:nth-child(2) { animation-delay: -3.4s; } .vz-lines i:nth-child(3) { animation-delay: -2.8s; }
+@keyframes vzRead { 0%, 10% { background-color: #3F3F46; } 20%, 60% { background-color: rgba(244, 63, 94, .6); } 70%, 100% { background-color: #3F3F46; } }
+@keyframes devPulse { 50% { opacity: .45; } }
+
+/* ---------- Process stage visuals ---------- */
+@keyframes svIn { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes svHl { from { background-color: transparent; border-color: #3F3F46; } to { background-color: rgba(244, 63, 94, .16); border-color: #F43F5E; } }
+@keyframes svPill { 0% { background: transparent; border-color: #3F3F46; color: #D4D4D8; } 12%, 100% { background: #E11D48; border-color: #F43F5E; color: #fff; } }
+@keyframes svBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  .js-ready [data-reveal], .js-ready [data-hero] { opacity: 1 !important; }
+  .intro-photo { clip-path: inset(0) !important; }
+  .caret { animation: none; }
+  .viz .vz { animation: none; opacity: 1; translate: none; }
+  .tl-fill { transform: scaleY(1) !important; }
+  .u-line::after { transform: scaleX(1) !important; }
+  .btn::before, .btn .btn-base, .btn .btn-over { transition-duration: .001ms !important; }
+}
