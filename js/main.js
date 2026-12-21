@@ -104,7 +104,7 @@
   /* ---------- projects ---------- */
 
   const GENERAL =
-    '';
+    'Detailed per-site test records are not listed in the resume. The activities below describe the general testing work Pooja performs across the 20+ websites she has tested.';
 
   const COMMON = [
     'Functional testing of pages, forms and navigation',
@@ -117,7 +117,7 @@
     smf: {
       no: 'Project 01',
       title: 'SMF',
-      url: 'https://smf.in/',   /* paste the website link here, e.g. 'https://example.com' */
+      url: '',   /* paste the website link here, e.g. 'https://example.com' */
       cat: 'Healthcare Website Testing',
       intro: 'Manual testing of a healthcare website.',
       note: GENERAL,
@@ -128,7 +128,7 @@
     kkcth: {
       no: 'Project 02',
       title: 'KKCTH',
-      url: 'https://kkcth.org/',   /* paste the website link here, e.g. 'https://example.com' */
+      url: '',   /* paste the website link here, e.g. 'https://example.com' */
       cat: 'Healthcare Website Testing',
       intro: 'Manual testing of a healthcare website.',
       note: GENERAL,
@@ -139,7 +139,7 @@
     smmch: {
       no: 'Project 03',
       title: 'Sri Muthukumaran Medical College & Hospital',
-      url: 'https://smmchri.res.in/',   /* paste the website link here, e.g. 'https://example.com' */
+      url: '',   /* paste the website link here, e.g. 'https://example.com' */
       cat: 'Medical and Education Website Testing',
       intro: 'Manual testing of a medical college and hospital website.',
       note: GENERAL,
@@ -165,7 +165,7 @@
     framer: {
       no: 'Project 05',
       title: 'Framer Landing Pages',
-      url: 'https://smilewithusdental.com/',   /* paste the website link here, e.g. 'https://example.com' */
+      url: '',   /* paste the website link here, e.g. 'https://example.com' */
       cat: 'UI and Website Validation',
       intro: 'UI and website validation of landing pages built with Framer, as listed in the resume.',
       note: '',
