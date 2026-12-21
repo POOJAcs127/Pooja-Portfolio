@@ -26,7 +26,7 @@
 /* classic motion */
 .hero-photo{position:relative;perspective:900px}
 .hero-photo .pj-photo{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
-
+.hero-photo::before{content:"";position:absolute;right:-14px;bottom:-14px;width:72%;height:72%;border:2px solid var(--accent-primary);border-radius:8px;z-index:-1;clip-path:inset(0 100% 100% 0);animation:frameDraw 1.2s var(--ease) 1.6s forwards}
 @keyframes frameDraw{to{clip-path:inset(0)}}
 .xcard .xc-ic,.c-card .c-ic,.edu-ic{transition:transform .45s var(--ease),background .3s,color .3s,border-color .3s}
 .xcard:hover .xc-ic,.c-card:hover .c-ic,.edu-list li:hover .edu-ic{transform:rotate(-8deg) scale(1.08);background:var(--accent-primary);color:#fff;border-color:var(--accent-primary)}
@@ -93,3 +93,8 @@
   .i-meta li{padding-left:1.1rem}
   .i-meta li::before{display:block}
 }
+
+/* resume viewer (canvas pages) */
+.pdf-pages{max-height:min(70vh,760px);overflow:auto;-webkit-overflow-scrolling:touch;padding:.6rem;background:#2a2a2d;border:1px solid var(--border-color);border-radius:8px}
+.pdf-pages canvas{display:block;width:100%;height:auto;margin:0 auto .6rem;background:#fff;border-radius:4px}
+.pdf-loading{margin:2rem 0;text-align:center;color:var(--text-muted)}
