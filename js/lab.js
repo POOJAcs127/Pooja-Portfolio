@@ -39,7 +39,7 @@ body.broken .hero h1{font-size:40px!important;margin-bottom:-34px}
 body.broken button.cta{height:24px;font-size:11px;padding:0 8px}body.broken input{height:24px}
 body.broken .cards{grid-template-columns:repeat(3,260px)!important}
 .qa-hl .qa-issue{outline:3px solid #EF4444!important;outline-offset:-3px;background-color:rgba(239,68,68,.15)!important}
-</style></head><body><nav><div class="wrap"><span class="logo">Sample Clinic</span><div class="links"><a href="#">Home</a><a href="#">Doctors</a><a href="#">Departments</a><a href="#">Contact</a></div><button class="burger" aria-label="Menu">☰</button></div></nav>
+</style></head><body><nav><div class="wrap"><span class="logo">Sample Clinic</span><div class="links"><a href="javascript:void(0)">Home</a><a href="javascript:void(0)">Doctors</a><a href="javascript:void(0)">Departments</a><a href="javascript:void(0)">Contact</a></div><button class="burger" aria-label="Menu">☰</button></div></nav>
 <div class="wrap"><section class="hero"><div><h1>Book your appointment online</h1><p>Illustrative sample website used for responsive testing practice.</p><button class="cta">Book now</button></div><img class="pic" alt="" src="${PIC}"></section>
 <section class="cards"><div class="card"><b>Cardiology</b><br>Sample card</div><div class="card"><b>Neurology</b><br>Sample card</div><div class="card"><b>Pediatrics</b><br>Sample card</div></section>
 <form onsubmit="return false"><input placeholder="Name" aria-label="Name"><input placeholder="Email" aria-label="Email"><button class="cta">Send</button></form></div><footer>© Sample Clinic — demo page</footer></body></html>`;
