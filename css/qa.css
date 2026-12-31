@@ -337,3 +337,16 @@
 .bar.big > span { background: var(--success); transition: width 1s var(--ease); }
 .bar.stack { display: flex; }
 .bar.stack > span { transition: width 1s var(--ease); } .bar.stack .p { background: var(--success); } .bar.stack .f { background: var(--danger); } .bar.stack .n { background: var(--border-color); }
+
+/* ---------- Workspace on phones: swipe inside the box, like the Test Cases table ---------- */
+@media (max-width: 640px) {
+  .ws .tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .ws .tab { flex: none; white-space: nowrap; margin-bottom: 0; }
+  .ws .acc { grid-template-columns: minmax(0, 1fr); }
+  .ws .acc-item { min-width: 0; }
+  .ws .acc .acc-body { grid-template-columns: minmax(520px, 1fr); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ws .acc .acc-body li { display: grid; grid-template-columns: 105px minmax(200px, 1fr) 62px 90px; }
+  .ws .acc .acc-body li .chip { justify-self: end; }
+  #execList li { flex-wrap: wrap; }
+  #execList li .t { flex: 1 1 100%; }
+}
