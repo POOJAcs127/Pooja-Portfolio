@@ -96,7 +96,8 @@
     btns.forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
     $('#procPrev').addEventListener('click', () => show(idx - 1));
     $('#procNext').addEventListener('click', () => show(idx + 1));
-    $('#procReplay').addEventListener('click', () => show(idx, true));
+    const replay = $('#procReplay'); // optional button: a missing one must not stop the script
+    if (replay) replay.addEventListener('click', () => show(idx, true));
     show(0);
   }
 
@@ -173,6 +174,36 @@
     inspect('h1'); setViewport('100');
   }
 
+  /* Elements / Styles / Computed tabs of the DevTools demo */
+  function initDtTabs() {
+    const bar = $('.dt-tabbar');
+    if (!bar) return;
+    const tabs = $$('span', bar);
+    const panes = [$('#dtTree'), $('.dt-styles'), $('#dtBox')]; // tree, styles, box model
+    const shows = [[0, 1, 2], [1], [2]];                       // panes visible for each tab
+    bar.setAttribute('role', 'tablist');
+    const select = (n, focus) => {
+      tabs.forEach((t, i) => {
+        t.classList.toggle('on', i === n);
+        t.setAttribute('aria-selected', String(i === n));
+        t.tabIndex = i === n ? 0 : -1;
+      });
+      panes.forEach((p, i) => { if (p) p.style.display = shows[n].includes(i) ? '' : 'none'; });
+      if (focus) tabs[n].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.setAttribute('role', 'tab');
+      t.style.cursor = 'pointer';
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); return; }
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? tabs.length - 1 : 0;
+        if (step) { e.preventDefault(); select((i + step) % tabs.length, true); }
+      });
+    });
+    select(0);
+  }
+
   /* ---------- AI-assisted flow ---------- */
   function initAI() {
     const items = $$('#aiFlow li'), note = $('#aiNote'), btn = $('#aiPlay');
@@ -194,9 +225,8 @@
     });
   }
 
-  initExpertise();
-  initProcess();
-  initBrowsers();
-  initDevTools();
-  initAI();
+  // run each section on its own, so an error in one cannot disable the others
+  [initExpertise, initProcess, initBrowsers, initDevTools, initDtTabs, initAI].forEach(init => {
+    try { init(); } catch (err) { console.error(init.name + ' failed:', err); }
+  });
 })();
